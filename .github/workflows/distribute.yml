@@ -1,0 +1,97 @@
+name: Build public snapshot
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/distribute.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  TAG: v0.9.5
+  REV: 1ba257e9db21ded8eff01c724bf4e114d797c4cd
+jobs:
+  package:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            name: linux-amd64
+            path: bin/deb
+          - os: macos-15
+            name: AB-Chrome-M1
+            path: bin/dist
+          - os: windows-2022
+            name: windows-x64
+            path: bin/windows/dist
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+      - shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$REV"
+          test "v$(cat VERSION)" = "$TAG"
+          test ! -e docs/ROADMAP.md
+          test -s LICENSE && test -s NOTICE.md
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libgtk-3-dev libayatana-appindicator3-dev dpkg-dev
+          make deb
+          sudo apt-get install -y ./bin/deb/*.deb
+          test -s /usr/share/doc/abchrome/licenses/LICENSE
+      - if: runner.os == 'macOS'
+        run: make m1 && scripts/build-app.sh && scripts/package-beta.sh
+      - if: runner.os == 'Windows'
+        run: ./scripts/package-windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.path }}
+          if-no-files-found: error
+  verify:
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.REV }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - run: |
+          bash scripts/assemble-release.sh
+          tar -xzf dist/*source*.tar.gz
+          test ! -e source/docs/ROADMAP.md
+          cmp LICENSE source/LICENSE
+          cmp NOTICE.md source/NOTICE.md
+          test -s source/vendor/github.com/AdguardTeam/urlfilter/LICENSE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified
+          path: dist/
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)" = "$REV"
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
+            --title "AB Chrome $TAG · Beta" \
+            --notes "Requires Google Chrome. macOS 13+ Apple Silicon (ad hoc, not notarized), Windows x64 (unsigned), Ubuntu 22.04/24.04 amd64. Gatekeeper or SmartScreen may block launch. GPL-3.0-only. Download source-with-deps for the complete source and Go dependencies. [Installation / Установка](https://maoshultz-droid.github.io/ab-chrome-site/)" \
+            *.dmg *.zip *.deb *.exe *.tar.gz SHA256SUMS
