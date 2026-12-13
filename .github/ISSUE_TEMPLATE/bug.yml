@@ -1,0 +1,34 @@
+name: Ошибка в AB Chrome / Bug report
+description: Сообщить о проблеме с приложением, фильтрацией или обновлением. Report an app, filtering or update issue.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Это публичное обращение. Не прикладывайте профиль, cookies, пароли, историю или ссылки с личными данными.
+        This report is public. Do not share your profile, cookies, passwords, browsing history or private links.
+  - type: input
+    id: version
+    attributes:
+      label: Версии AB Chrome и Chrome / App and browser versions
+      placeholder: AB Chrome 0.9.6, Google Chrome 158
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: ОС и вариант установки / OS and package
+      placeholder: macOS 15 M1 DMG, Windows 11 Portable, Ubuntu 24.04 DEB
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как воспроизвести / Steps to reproduce
+      description: Что вы сделали, чего ожидали и что произошло? What did you do, expect and observe?
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Дополнительно / Additional details
+      description: Если сайт работает некорректно, помогла ли пауза фильтрации? For website issues, did pausing protection help?
