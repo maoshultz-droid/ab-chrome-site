@@ -1,0 +1,28 @@
+name: Check public website
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/check-site.yml]
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check deployed files, Chrome rendering and anonymous downloads
+        run: |
+          site="https://maoshultz-droid.github.io/ab-chrome-site/"
+          for file in index.html style.css app.js icon.ico settings-ru.png settings-en.png; do
+            curl -fsSL --retry 3 "$site$file" | cmp - "docs/$file"
+          done
+          google-chrome --headless --disable-gpu --user-data-dir="$RUNNER_TEMP/test-profile" --dump-dom "$site" > "$RUNNER_TEMP/page"
+          grep -q 'id="primary".*amd64.deb' "$RUNNER_TEMP/page"
+          python3 verify-release.py "$(grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' docs/index.html | sort -u)"
