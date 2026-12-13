@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=AB Chrome
+Comment=Manage Chrome ad blocking
+Comment[ru]=Управление блокировкой рекламы в Chrome
+Exec=abchrome-linux
+Icon=security-high
+Categories=Network;Settings;
+Terminal=false

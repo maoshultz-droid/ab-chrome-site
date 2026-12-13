@@ -1,0 +1,6 @@
+239b45905c1bb23b774948e263babefbaa81b79319821cd74f7c58a90dbee076  AB-Chrome-v0.9.5-Windows-x64-Portable.zip
+b9978ca3b082fc4798e4f8c6dbebd8558d8b5b7f9b9e1f81644249417cdd4a40  AB-Chrome-v0.9.5-Windows-x64-Setup.exe
+7d3e7936fb784bf0da8ee415a0bb957209d479001fd008c06bf6f521bdedab33  AB-Chrome-v0.9.5-macOS-arm64.dmg
+05cb2912427ef4166c9345270938b8932812c34ba93704a826e7518c0f1a6cda  AB-Chrome-v0.9.5-macOS-arm64.zip
+1ad619633d10594f79529a6852c5cbfd6d366e3db47413bc9a7d683f03e69176  AB-Chrome-v0.9.5-source-with-deps.tar.gz
+ce31849db73634166305f23f089dfc7fcc394583ffed048630555dde5d28914b  abchrome_0.9.5_amd64.deb
