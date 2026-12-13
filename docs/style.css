@@ -68,3 +68,4 @@ footer{padding:35px 0;justify-content:space-between;font-size:14px}
 .screen img{width:100%;max-width:550px;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 12px 36px #0e283218}
 .screen small{margin-top:12px;color:var(--sub)}
 @media(max-width:800px){#install{grid-template-columns:1fr;gap:20px}}
+details ul{padding-left:20px}details li{padding:3px 4px;max-width:750px}details code{overflow-wrap:anywhere}

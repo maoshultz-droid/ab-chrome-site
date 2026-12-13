@@ -67,10 +67,42 @@
 <li data-en="Select Start Chrome from the app menu. Filtering only applies to this separate Chrome profile.">В меню приложения выберите «Запустить Chrome». Фильтрация работает только в этом отдельном профиле.</li></ol></div>
 <div class="screen"><img src="mac-ru-light.png" alt="Основные настройки AB Chrome в macOS" id="settings" width="550" height="468" loading="lazy"><small data-en="Settings on macOS · v0.9.5">Настройки в macOS · v0.9.5</small></div></section>
 <section id="faq"><h2 data-en="Questions">Вопросы</h2>
-<details><summary data-en="What happens to my profile?">Что будет с моим профилем?</summary><p data-en="Your regular profile stays separate. AB Chrome creates its own persistent profile. You may need to sign in again.">Обычный профиль остаётся отдельно. AB Chrome создаёт свой постоянный профиль. Возможно, потребуется заново войти на сайты.</p></details>
-<details><summary data-en="How does filtering work?">Как работает блокировка?</summary><p data-en="AB Chrome uses the Chrome DevTools Protocol to check requests locally. Lists come from their publishers. Chrome and websites still make network requests. Some ads can get through.">AB Chrome использует Chrome DevTools Protocol для локальной проверки запросов. Списки загружаются у авторов. Chrome и сайты по-прежнему обращаются к сети. Часть рекламы может остаться.</p></details>
-<details><summary data-en="What does p95 mean?">Что значит p95?</summary><p data-en="95% of measured requests were processed within this time. The measurement includes communication with Chrome. Requests overlap, so adding them does not give page load time.">В это время укладываются 95% замеров. Учитывается обмен с Chrome. Запросы идут параллельно, их сумма не даёт время загрузки страницы.</p></details>
-<details><summary data-en="How do I update or uninstall?">Как обновить или удалить приложение?</summary><p data-en="Disable launch at login and quit AB Chrome. Back up your profile. Install the new version over the old one or remove the app using your OS. For Portable, save Data outside the app folder before replacing or deleting it.">Отключите автозапуск, выйдите из AB Chrome и сохраните резервную копию профиля. Установите новую версию поверх старой или удалите приложение средствами ОС. У Portable перед заменой или удалением скопируйте Data за пределы папки приложения.</p></details></section>
+<details>
+<summary data-en="Will AB Chrome change my usual Chrome profile?">Изменится ли мой обычный профиль Chrome?</summary>
+<p data-en="No. AB Chrome opens Chrome with a separate profile. Your existing bookmarks, history and settings stay in your usual profile. You’ll need to sign in to sites again the first time you use the new profile.">Нет. AB Chrome запускает браузер с отдельным профилем. Ваши закладки, история и настройки останутся в привычном профиле Chrome. В новом профиле на сайты придётся войти заново.</p>
+</details>
+<details>
+<summary data-en="How does AB Chrome block ads without an extension?">Как AB Chrome блокирует рекламу без расширения?</summary>
+<p data-en="When you start Chrome from AB Chrome, the app checks requests on your device against lists such as EasyList. It blocks matching requests and hides ad elements on the page.">Когда вы запускаете браузер через AB Chrome, приложение проверяет запросы на вашем устройстве по спискам фильтров, например EasyList. Оно блокирует рекламные запросы и скрывает баннеры на странице.</p>
+<p data-en="If a site stops working, pause filtering from the menu. If that fixes it, add the site to your exceptions and resume filtering.">Если сайт работает некорректно, поставьте защиту на паузу в меню. Если это помогло, добавьте сайт в исключения и снова включите защиту.</p>
+</details>
+<details>
+<summary data-en="What does p95 mean in the latency report?">Что означает p95 в разделе «Задержка»?</summary>
+<p data-en="If p95 is 2 ms, at least 95 out of every 100 measured requests took 2 ms or less to process. This includes the time AB Chrome spent communicating with Chrome.">Если p95 равен 2 мс, значит, как минимум 95 из 100 запросов приложение обработало за 2 мс или быстрее. В это время входит и обмен данными с Chrome.</p>
+<p data-en="Chrome handles many requests at once, so adding up these times won’t tell you how much longer a page took to load.">Chrome обрабатывает запросы параллельно. Если сложить эти значения, вы не узнаете, насколько дольше загружалась страница.</p>
+</details>
+<details>
+<summary data-en="How do I update AB Chrome without losing my settings?">Как обновить AB Chrome и сохранить настройки?</summary>
+<p data-en="Save your work in Chrome, then choose Quit in AB Chrome. This closes the browser it launched. Download the new version for your system.">Сохраните работу в браузере и выберите «Выход» в AB Chrome. Окно Chrome, запущенное через приложение, закроется. Скачайте новую версию для своей системы.</p>
+<ul>
+<li data-en="macOS — Open the DMG, drag AB Chrome to Applications and choose Replace.">macOS — откройте DMG, перетащите AB Chrome в «Программы» и нажмите «Заменить».</li>
+<li data-en="Windows — Run the new EXE installer.">Windows — запустите новый установщик EXE.</li>
+<li data-en="Ubuntu — Open the new DEB package and install the update.">Ubuntu — откройте новый DEB-пакет и установите обновление.</li>
+</ul>
+<p data-en="Your profile and settings are kept. There’s no need to uninstall first.">Настройки и профиль сохранятся. Удалять старую версию перед обновлением не нужно.</p>
+<p><strong>Windows Portable</strong> — <span data-en="extract the new ZIP to a new folder. Copy the entire Data folder from the old version into the new one, next to abchrome-windows.exe, before launching it.">распакуйте новый ZIP в отдельную папку. Перед первым запуском скопируйте туда папку Data целиком из старой версии. Она должна лежать рядом с abchrome-windows.exe.</span></p>
+</details>
+<details>
+<summary data-en="How do I uninstall AB Chrome? Will I lose my profile?">Как удалить AB Chrome? Что будет с профилем?</summary>
+<p data-en="If launch at login is enabled, turn it off and save your settings. Save your work in the browser, then choose Quit in AB Chrome.">Если включён автозапуск, отключите его и сохраните настройки. Сохраните работу в браузере и выберите «Выход» в AB Chrome.</p>
+<ul>
+<li data-en="macOS — Move AB Chrome from Applications to the Trash.">macOS — переместите AB Chrome из «Программ» в Корзину.</li>
+<li data-en="Windows — Open Settings → Apps, find AB Chrome and select Uninstall.">Windows — откройте «Параметры» → «Приложения», найдите AB Chrome и нажмите «Удалить».</li>
+<li>Ubuntu — <span data-en="run this command in Terminal">выполните в терминале команду</span> <code>sudo apt remove abchrome</code>.</li>
+</ul>
+<p data-en="These steps leave your AB Chrome profile and settings on your computer.">При таком удалении профиль и настройки AB Chrome останутся на компьютере.</p>
+<p><strong>Windows Portable</strong> — <span data-en="deleting the app folder also deletes your profile and settings. To keep them, move Data somewhere safe before deleting the app folder.">при удалении папки приложения вы удалите и профиль с настройками. Чтобы сохранить их, сначала перенесите папку Data в другое место.</span></p>
+</details></section>
 </main>
 <footer><span data-en="Independent project · Not affiliated with Google">Независимый проект · Не связан с Google</span><a href="https://github.com/maoshultz-droid/ab-chrome-site/issues" data-en="Report an issue">Сообщить об ошибке</a></footer>
 </body></html>
