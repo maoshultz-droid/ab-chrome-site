@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AB Chrome — блокировка рекламы в Chrome</title>
+<meta name="description" content="AB Chrome · Local ad filtering for Google Chrome on macOS, Windows and Ubuntu. GPLv3.">
+<link rel="icon" href="icon.ico">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><a class="brand" href="#"><img src="icon.ico" width="42" height="42" alt="">AB Chrome</a>
+<nav><a href="#install" data-en="Setup">Установка</a><a href="#faq">FAQ</a><a href="https://github.com/maoshultz-droid/ab-chrome-site">GitHub</a></nav>
+<button id="lang" lang="en">EN</button><button id="theme" aria-label="Сменить тему" data-label="Toggle theme">☾</button></header>
+<main>
+<section class="hero">
+<div>
+<a class="badge" href="https://github.com/maoshultz-droid/ab-chrome-site/releases/tag/v0.9.5"><i></i> v0.9.5 &nbsp; BETA</a>
+<h1><span data-en="Your Chrome.">Ваш Chrome.</span><br><em data-en="Fewer ads.">Меньше рекламы.</em></h1>
+<p class="intro" data-en="AB Chrome opens Google Chrome with local ad filtering. No browser extension required.">AB Chrome запускает Google Chrome с локальной блокировкой рекламы. Расширение для браузера не требуется.</p>
+<a id="primary" class="button" href="#downloads" data-en="Choose a download">Выбрать версию</a>
+<a class="other" href="#downloads" data-en="All downloads ↓">Все версии ↓</a>
+<p class="note" data-en="Beta · No Apple notarization or Windows signature.">Бета · Без нотаризации Apple и подписи Windows.</p>
+</div>
+<figure>
+<div class="sample">
+<div class="bar"><b></b><b></b><b></b><strong>AB Chrome</strong></div>
+<div class="body">
+<div class="protection"><img src="icon.ico" width="58" height="58" alt=""><div><strong data-en="Protection active">Защита активна</strong><small>EasyList + EasyPrivacy</small></div><i></i></div>
+<div class="numbers"><div><small data-en="Blocked">Заблокировано</small>1 284</div><div><small data-en="Allowed">Разрешено</small>8 735</div></div>
+<div class="line"><span data-en="Median latency">Медиана задержки</span><strong data-en="0.43 ms">0,43 мс</strong></div>
+<svg viewBox="0 0 360 70" aria-hidden="true"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#21d5ae" stop-opacity=".45"/><stop offset="1" stop-color="#21d5ae" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 50 L16 46 28 51 51 25 66 40 77 36 99 49 116 38 134 42 150 10 166 32 180 28 197 47 214 36 228 40 240 30 255 35 271 18 287 38 311 44 329 27 341 32 360 21 V70 H0Z" fill="url(#fade)"/>
+<polyline points="0,50 16,46 28,51 51,25 66,40 77,36 99,49 116,38 134,42 150,10 166,32 180,28 197,47 214,36 228,40 240,30 255,35 271,18 287,38 311,44 329,27 341,32 360,21" fill="none" stroke="#20d9b3" stroke-width="2.5"/></svg>
+</div></div>
+<figcaption data-en="Illustration · Sample session">Иллюстрация · Пример статистики</figcaption>
+</figure>
+</section>
+<section class="grid features">
+<article><span>01 / EasyList</span><h3 data-en="Filter requests">Фильтруйте запросы</h3><p data-en="Block ad requests and hide page elements. Choose subscriptions or add your own rules.">Блокируйте рекламные запросы и скрывайте элементы страниц. Выбирайте подписки или добавляйте свои правила.</p></article>
+<article><span>02 / <span data-en="Control">Управление</span></span><h3 data-en="Make exceptions">Добавляйте исключения</h3><p data-en="Allow ads on sites you support. If something breaks, pause protection from the menu.">Разрешайте рекламу на любимых сайтах. Если страница работает некорректно, поставьте защиту на паузу в меню.</p></article>
+<article><span>03 / <span data-en="Latency">Задержка</span></span><h3 data-en="See the cost">Следите за задержкой</h3><p data-en="See the median and p95 for requests, including time spent checking rules. Session statistics are optional.">Смотрите медиану и p95 обработки запросов, включая время проверки правил. Статистику сеанса можно отключить.</p></article>
+</section>
+<section id="downloads">
+<h2 data-en="Download AB Chrome">Скачать AB Chrome</h2>
+<p data-en="Install Google Chrome first. Choose the correct architecture for your device.">Сначала установите Google Chrome. Проверьте архитектуру своего устройства.</p>
+<div class="grid packages">
+<article><h3>macOS</h3><p>13+ · Apple Silicon (M1+)</p><a id="mac" class="button" data-en="Download DMG" href="https://github.com/maoshultz-droid/ab-chrome-site/releases/download/v0.9.5/AB-Chrome-v0.9.5-macOS-arm64.dmg">Скачать DMG</a>
+<a href="https://github.com/maoshultz-droid/ab-chrome-site/releases/download/v0.9.5/AB-Chrome-v0.9.5-macOS-arm64.zip">ZIP ↓</a>
+<p data-en="Ad hoc signature only. Gatekeeper may block the app. Intel Macs are unsupported.">Только локальная подпись ad hoc. Gatekeeper может заблокировать запуск. Mac с Intel не поддерживаются.</p></article>
+<article><h3>Windows</h3><p>10 / 11 · x64</p><a id="win" class="button" data-en="Download EXE" href="https://github.com/maoshultz-droid/ab-chrome-site/releases/download/v0.9.5/AB-Chrome-v0.9.5-Windows-x64-Setup.exe">Скачать EXE</a>
+<a href="https://github.com/maoshultz-droid/ab-chrome-site/releases/download/v0.9.5/AB-Chrome-v0.9.5-Windows-x64-Portable.zip">Portable ZIP ↓</a>
+<p data-en="No Authenticode signature. SmartScreen may show a warning. Extract Portable to a writable NTFS folder.">Без подписи Authenticode. Возможно предупреждение SmartScreen. Portable распакуйте в доступную для записи папку NTFS.</p></article>
+<article><h3>Ubuntu</h3><p>22.04 / 24.04 · amd64</p><a id="linux" class="button" data-en="Download DEB" href="https://github.com/maoshultz-droid/ab-chrome-site/releases/download/v0.9.5/abchrome_0.9.5_amd64.deb">Скачать DEB</a>
+<p data-en="Open the package in your software installer. If the tray icon is hidden, reopen the app from the launcher.">Откройте пакет в установщике приложений. Если значок в трее скрыт, снова откройте AB Chrome через меню приложений.</p></article>
+</div>
+<div class="links"><a href="https://github.com/maoshultz-droid/ab-chrome-site/releases/download/v0.9.5/SHA256SUMS">SHA-256 ↓</a>
+<a href="https://github.com/maoshultz-droid/ab-chrome-site/releases/download/v0.9.5/AB-Chrome-v0.9.5-source-with-deps.tar.gz" data-en="Source with dependencies ↓">Исходники с зависимостями ↓</a>
+<a href="https://github.com/maoshultz-droid/ab-chrome-site/blob/v0.9.5/LICENSE">GPLv3</a>
+<a href="https://github.com/maoshultz-droid/ab-chrome-site/blob/v0.9.5/NOTICE.md" data-en="Credits and licenses">Авторы и лицензии</a></div>
+</section>
+<section id="install"><div><h2 data-en="Get started">Первый запуск</h2>
+<ol><li data-en="On Mac, drag AB Chrome to Applications. On Windows or Ubuntu, run the installer.">На Mac перенесите AB Chrome в «Программы». На Windows или Ubuntu запустите установщик.</li>
+<li data-en="Open AB Chrome. Choose filter lists in Settings and save. Internet access is required for the first download.">Откройте AB Chrome. В настройках выберите списки фильтров и сохраните изменения. Для первой загрузки нужен интернет.</li>
+<li data-en="Select Start Chrome from the app menu. Filtering only applies to this separate Chrome profile.">В меню приложения выберите «Запустить Chrome». Фильтрация работает только в этом отдельном профиле.</li></ol></div>
+<div class="screen"><img src="settings-ru.png" alt="AB Chrome · Ubuntu" id="settings" width="537" height="490" loading="lazy"><small data-en="Settings in Ubuntu · v0.9.5">Настройки в Ubuntu · v0.9.5</small></div></section>
+<section id="faq"><h2 data-en="Questions">Вопросы</h2>
+<details><summary data-en="What happens to my profile?">Что будет с моим профилем?</summary><p data-en="Your regular profile stays separate. AB Chrome creates its own persistent profile. You may need to sign in again.">Обычный профиль остаётся отдельно. AB Chrome создаёт свой постоянный профиль. Возможно, потребуется заново войти на сайты.</p></details>
+<details><summary data-en="How does filtering work?">Как работает блокировка?</summary><p data-en="AB Chrome uses the Chrome DevTools Protocol to check requests locally. Lists come from their publishers. Chrome and websites still make network requests. Some ads can get through.">AB Chrome использует Chrome DevTools Protocol для локальной проверки запросов. Списки загружаются у авторов. Chrome и сайты по-прежнему обращаются к сети. Часть рекламы может остаться.</p></details>
+<details><summary data-en="What does p95 mean?">Что значит p95?</summary><p data-en="95% of measured requests were processed within this time. The measurement includes communication with Chrome. Requests overlap, so adding them does not give page load time.">В это время укладываются 95% замеров. Учитывается обмен с Chrome. Запросы идут параллельно, их сумма не даёт время загрузки страницы.</p></details>
+<details><summary data-en="How do I update or uninstall?">Как обновить или удалить приложение?</summary><p data-en="Disable launch at login and quit AB Chrome. Back up your profile. Install the new version over the old one or remove the app using your OS. For Portable, save Data outside the app folder before replacing or deleting it.">Отключите автозапуск, выйдите из AB Chrome и сохраните резервную копию профиля. Установите новую версию поверх старой или удалите приложение средствами ОС. У Portable перед заменой или удалением скопируйте Data за пределы папки приложения.</p></details></section>
+</main>
+<footer><span data-en="Independent project · Not affiliated with Google">Независимый проект · Не связан с Google</span><a href="https://github.com/maoshultz-droid/ab-chrome-site/issues" data-en="Report an issue">Сообщить об ошибке</a></footer>
+</body></html>
