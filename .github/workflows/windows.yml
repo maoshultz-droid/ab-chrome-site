@@ -1,0 +1,36 @@
+name: Windows distributions
+on:
+  workflow_call:
+  push:
+    branches: [windows-ui]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - name: Build installer and portable ZIP
+        run: ./scripts/package-windows.ps1
+      - name: Fetch previous installer and Portable
+        if: github.repository != 'maoshultz-droid/ab-chrome-site'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: gh release download v0.9.2 --pattern "*-Windows-x64-*" --dir bin/previous
+      - name: Test upgrades, portable isolation, removal and reinstall
+        if: github.repository != 'maoshultz-droid/ab-chrome-site'
+        run: ./scripts/test-windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: bin/windows/dist/
+          if-no-files-found: error

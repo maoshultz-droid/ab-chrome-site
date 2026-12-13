@@ -1,0 +1,65 @@
+name: Linux DEB
+on:
+  workflow_call:
+  push:
+    branches: [linux-ui]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libgtk-3-dev libayatana-appindicator3-dev dpkg-dev
+          go mod verify
+          go test -tags gtk ./...
+          make deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-amd64
+          path: bin/deb/
+          if-no-files-found: error
+  install:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-amd64
+          path: bin/deb
+      - name: Verify previous DEB
+        if: github.repository != 'maoshultz-droid/ab-chrome-site'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.9.2 --pattern abchrome_0.9.2_amd64.deb --dir bin/deb
+          echo "b587e964cc88899a9288c149b3e18b0d603c6e58a74e9e7c8f012466c77a0a85  bin/deb/abchrome_0.9.2_amd64.deb" | sha256sum -c -
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y desktop-file-utils xvfb xauth dbus-x11
+          google-chrome --version
+          if [[ "$GITHUB_REPOSITORY" == maoshultz-droid/ab-chrome-site ]]; then
+            sudo apt-get install -y ./bin/deb/*.deb
+            desktop-file-validate /usr/share/applications/abchrome.desktop
+            sudo apt-get purge -y abchrome
+          else
+            bash scripts/test-deb.sh
+          fi

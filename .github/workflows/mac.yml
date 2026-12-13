@@ -1,0 +1,51 @@
+name: macOS beta
+on:
+  workflow_call:
+  push:
+    branches: [mac-menu]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go mod verify && go test ./... && make m1
+      - run: scripts/build-app.sh
+      - run: go test -count=1 -tags integration -run TestMenuSession -v ./internal/browser
+      - name: Fetch verified v0.9.0 for upgrade testing
+        if: github.repository != 'maoshultz-droid/ab-chrome-site'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip=AB-Chrome-v0.9.0-macOS-arm64.zip
+          gh release download v0.9.0 --pattern "$zip" --dir "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          echo "1d03c6f2e7876c7228276f7c95471b73b21ced6f278c1e74fa7955fef689077a  $zip" | shasum -a 256 -c -
+      - name: Verify previous unified beta
+        if: github.repository != 'maoshultz-droid/ab-chrome-site'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip=AB-Chrome-v0.9.2-macOS-arm64.zip
+          gh release download v0.9.2 --pattern "$zip" --dir "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          echo "56982f05d814ac283c766c6d459f5b4461e429c1c41698dc6d56c20b4864e335  $zip" | shasum -a 256 -c -
+      - if: github.repository == 'maoshultz-droid/ab-chrome-site'
+        run: scripts/package-beta.sh
+      - name: Test DMG installation, upgrade, removal and reinstall
+        if: github.repository != 'maoshultz-droid/ab-chrome-site'
+        run: scripts/package-beta.sh "$RUNNER_TEMP/AB-Chrome-v0.9.0-macOS-arm64.zip" "$RUNNER_TEMP/AB-Chrome-v0.9.2-macOS-arm64.zip"
+        timeout-minutes: 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AB-Chrome-M1
+          path: bin/dist/
+          if-no-files-found: error

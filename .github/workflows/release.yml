@@ -1,0 +1,76 @@
+name: Unified beta
+on:
+  push:
+    branches: [main]
+    tags: ['v0.*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: |
+          version=$(cat VERSION)
+          [[ "$version" =~ ^0\.[0-9]+\.[0-9]+$ ]]
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            test "$GITHUB_REF_NAME" = "v$version"
+          fi
+  core:
+    needs: version
+    uses: ./.github/workflows/core.yml
+  mac:
+    needs: version
+    uses: ./.github/workflows/mac.yml
+  linux:
+    needs: version
+    uses: ./.github/workflows/deb.yml
+  windows:
+    needs: version
+    uses: ./.github/workflows/windows.yml
+  assemble:
+    needs: [core, mac, linux, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - run: bash scripts/assemble-release.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AB-Chrome
+          path: dist/
+          if-no-files-found: error
+  publish:
+    needs: assemble
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: AB-Chrome
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          Установите Google Chrome перед запуском AB Chrome.
+          GPL-3.0-only · https://maoshultz-droid.github.io/ab-chrome-site/ · [Corresponding source with Go dependencies](https://github.com/maoshultz-droid/ab-chrome-site/releases/download/${{ github.ref_name }}/AB-Chrome-${{ github.ref_name }}-source-with-deps.tar.gz)
+
+          * **macOS 13+ на Apple Silicon** — DMG или ZIP. Подпись ad hoc без нотаризации. Gatekeeper может заблокировать запуск.
+          * **Ubuntu 22.04 и 24.04 amd64** — пакет DEB.
+          * **Windows 10/11 x64** — Setup.exe или Portable.zip. Для Portable распакуйте архив в доступную для записи папку на NTFS. Сборки без Authenticode, возможно предупреждение SmartScreen.
+
+          SHA256SUMS содержит суммы пяти дистрибутивов и архива source-with-deps с Go-зависимостями.
+          NOTES
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --prerelease --title "AB Chrome $GITHUB_REF_NAME · Beta" \
+            --notes-file "$RUNNER_TEMP/notes.md" *.dmg *.zip *.deb *.exe *.tar.gz SHA256SUMS

@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "network": true,
+  "cosmetic": true,
+  "subscriptions": [
+    "easylist",
+    "easyprivacy",
+    "ruadlist"
+  ],
+  "updates": true,
+  "interval_hours": 24,
+  "statistics": true,
+  "log_file": false,
+  "allowlist": [],
+  "custom_rules": []
+}
