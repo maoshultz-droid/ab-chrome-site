@@ -21,7 +21,8 @@ em{color:var(--accent);font-style:normal}
 h2{font-size:clamp(32px,4vw,47px);margin-bottom:24px}
 h3{font-size:23px;letter-spacing:-.03em}
 p,li,footer,.note{color:var(--sub)}
-.intro{font-size:19px;max-width:510px;margin:0 0 30px}
+.intro{font-size:19px;max-width:510px;margin:0 0 14px}
+.benefits{color:var(--ink);font-weight:650;margin:0 0 26px;text-wrap:balance}
 .button{display:inline-block;background:var(--hot);color:#082e2c;padding:15px 20px;border-radius:12px;font-weight:700}
 .button:before{content:"↓";margin-right:10px}
 .button:hover{background:#7cf7d5;text-decoration:none;color:#082e2c}
