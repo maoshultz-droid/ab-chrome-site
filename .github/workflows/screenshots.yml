@@ -1,0 +1,38 @@
+name: Capture GTK settings
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/screenshots.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 1ba257e9db21ded8eff01c724bf4e114d797c4cd
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libgtk-3-dev libayatana-appindicator3-dev xvfb xauth dbus-x11 xdotool imagemagick
+          make linux-ui
+          for lang in ru en; do
+            LANGUAGE=$lang dbus-run-session -- xvfb-run -a bash -ec '
+              bin/abchrome-linux &
+              pid=$!
+              id=$(timeout 15s xdotool search --sync --onlyvisible --name "^AB Chrome$" | head -1)
+              sleep 1
+              import -window "$id" "settings-$LANGUAGE.png"
+              kill "$pid"'
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: settings
+          path: settings-*.png
+          if-no-files-found: error
