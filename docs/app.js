@@ -15,15 +15,22 @@ const labels=[...document.querySelectorAll('[data-en]')];
 labels.forEach(el=>el.dataset.ru=el.textContent);
 function setLanguage(en){
   root.lang=en?'en':'ru';
-  document.querySelector('#settings').src='settings-'+root.lang+'.png';
+  updateScreenshot();
   labels.forEach(el=>el.textContent=el.dataset[root.lang]);
   document.title=en?'AB Chrome — Ad filtering for Chrome':'AB Chrome — блокировка рекламы в Chrome';
   language.textContent=en?'RU':'EN';
   language.lang=en?'ru':'en';
   theme.setAttribute('aria-label',en?theme.dataset.label:'Сменить тему');
 }
+function updateScreenshot(){
+  const style=root.classList.contains('dark')?'dark':'light';
+  const image=document.querySelector('#settings');
+  image.src='mac-'+root.lang+'-'+style+'.png';
+  image.alt=root.lang==='ru'?'Основные настройки AB Chrome в macOS':'AB Chrome general settings on macOS';
+}
 function setTheme(dark){
   root.classList.toggle('dark',dark);
+  updateScreenshot();
   theme.textContent=dark?'☀':'☾';
 }
 language.onclick=()=>setLanguage(root.lang==='ru');

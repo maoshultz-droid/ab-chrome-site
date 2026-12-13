@@ -20,8 +20,12 @@ jobs:
       - name: Check deployed files, Chrome rendering and anonymous downloads
         run: |
           site="https://maoshultz-droid.github.io/ab-chrome-site/"
-          for file in index.html style.css app.js icon.ico settings-ru.png settings-en.png; do
-            curl -fsSL --retry 3 "$site$file" | cmp - "docs/$file"
+          for file in index.html style.css app.js icon.ico mac-{ru,en}-{light,dark}.png; do
+            for attempt in {1..12}; do
+              if curl -fsSL "$site$file" | cmp - "docs/$file"; then break; fi
+              if [[ "$attempt" == 12 ]]; then exit 1; fi
+              sleep 5
+            done
           done
           google-chrome --headless --disable-gpu --user-data-dir="$RUNNER_TEMP/test-profile" --dump-dom "$site" > "$RUNNER_TEMP/page"
           grep -q 'id="primary".*amd64.deb' "$RUNNER_TEMP/page"
